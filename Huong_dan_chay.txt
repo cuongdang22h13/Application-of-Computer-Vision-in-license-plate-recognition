@@ -1,0 +1,138 @@
+================================================================================
+        HƯỚNG DẪN CHẠY CHƯƠNG TRÌNH NHẬN DIỆN BIỂN SỐ XE
+================================================================================
+
+YÊU CẦU HỆ THỐNG:
+-----------------
+- Python 3.10 hoặc 3.11 (Python 3.12 chưa được hỗ trợ đầy đủ)
+- RAM: 4GB trở lên (khuyến nghị 8GB)
+- Ổ cứng trống: 2GB (cho thư viện và model)
+
+================================================================================
+BƯỚC 1: TẢI MÃ NGUỒN
+================================================================================
+
+Cách 1 - Dùng Git (khuyến nghị):
+    git clone https://github.com/khaind3431-svg/gttm.code.git
+    cd gttm.code/GTTM
+
+Cách 2 - Tải file ZIP:
+    - Truy cập: https://github.com/khaind3431-svg/gttm.code
+    - Nhấn nút "Code" -> "Download ZIP"
+    - Giải nén và mở thư mục GTTM
+
+================================================================================
+BƯỚC 2: TẠO MÔI TRƯỜNG ẢO (Khuyến nghị)
+================================================================================
+
+WINDOWS:
+    python -m venv venv
+    venv\Scripts\activate
+
+MACOS / LINUX:
+    python3 -m venv venv
+    source venv/bin/activate
+
+=> Khi thấy dấu (venv) xuất hiện ở đầu dòng lệnh là thành công.
+
+================================================================================
+BƯỚC 3: CÀI ĐẶT THƯ VIỆN
+================================================================================
+
+Chạy lệnh sau trong thư mục GTTM:
+
+    pip install -r requirements.txt
+
+Thời gian cài đặt: 3-5 phút (tùy tốc độ mạng)
+
+NẾU CÀI ĐẶT CHẬM HOẶC LỖI:
+    # Dùng mirror trong nước
+    pip install -r requirements.txt -i https://pypi.douban.com/simple/
+
+    # Hoặc cài CPU-only torch (nhẹ hơn)
+    pip install torch --index-url https://download.pytorch.org/whl/cpu
+    pip install ultralytics opencv-python easyocr pillow matplotlib tqdm
+
+================================================================================
+BƯỚC 4: CHẠY CHƯƠNG TRÌNH
+================================================================================
+
+Chạy lệnh:
+
+    python app.py
+
+Chương trình sẽ hỏi đường dẫn file:
+
+    Enter image or video path: 
+
+NHẬP ĐƯỜNG DẪN (ví dụ):
+    - Ảnh:     test.jpg
+    - Video:   video.mp4
+    - Đường dẫn đầy đủ: C:\Users\Ten\Downloads\xe.jpg
+
+================================================================================
+KẾT QUẢ ĐẦU RA
+================================================================================
+
+MÀN HÌNH:
+    - Hiển thị ảnh/video có khung biển số
+    - In ra chuỗi biển số đã nhận dạng
+
+FILE ĐƯỢC LƯU (thư mục static/):
+    - static/plates/     : Ảnh cắt riêng phần biển số
+    - static/outputs/    : Ảnh/video đã đóng khung kết quả
+
+VIDEO:
+    - Nhấn phím 'q' để dừng xem video sớm
+    - Video đầu ra được lưu: static/outputs/output_video.mp4
+
+================================================================================
+XỬ LÝ LỖI THƯỜNG GẶP
+================================================================================
+
+LỖI 1: "No module named 'ultralytics'"
+    Giải pháp: Chạy lại pip install -r requirements.txt
+
+LỖI 2: "Could not find model/best.pt"
+    Giải pháp: Kiểm tra file model/best.pt có tồn tại không
+
+LỖI 3: Chạy rất chậm
+    Giải pháp: Đang chạy trên CPU, chấp nhận hoặc chuyển sang GPU (cần CUDA)
+
+LỖI 4: "python is not recognized"
+    Giải pháp: Cài đặt Python và thêm vào PATH
+    Tải Python tại: https://www.python.org/downloads/
+
+LỖI 5: EasyOCR báo lỗi khi chạy lần đầu
+    Giải pháp: EasyOCR sẽ tự động tải model (~200MB) khi chạy lần đầu
+    Kiểm tra kết nối mạng và chờ
+
+================================================================================
+CHẠY KHÔNG DÙNG MÔI TRƯỜNG ẢO (Đơn giản hơn)
+================================================================================
+
+Nếu không muốn dùng môi trường ảo, chạy trực tiếp:
+
+    pip install ultralytics easyocr opencv-python
+    python app.py
+
+================================================================================
+KIỂM TRA CÀI ĐẶT THÀNH CÔNG
+================================================================================
+
+Chạy lệnh sau để kiểm tra các thư viện đã được cài đúng chưa:
+
+    python -c "import ultralytics; import easyocr; import cv2; print('OK')"
+
+Nếu in ra "OK" là mọi thứ đã sẵn sàng.
+
+================================================================================
+LIÊN HỆ HỖ TRỢ
+================================================================================
+
+Nếu gặp lỗi không giải quyết được, hãy kiểm tra:
+1. Phiên bản Python (phải là 3.10 hoặc 3.11)
+2. Kết nối mạng khi cài đặt
+3. Đường dẫn không chứa ký tự tiếng Việt hoặc dấu cách
+
+================================================================================
