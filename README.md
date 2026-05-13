@@ -1,11 +1,9 @@
-# project-team-AI-
 Dự án về nhận diện biển số xe
-# project-team-AI
-Dự án về nhận diện biển số xe
+
 LicensePlateRecognition/
 │
 
-├── app.py  # File chính chạy
+├── main.py  # File chính chạy
 
 
 │
